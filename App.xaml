@@ -1,0 +1,23 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:POSChatGPT"
+             xmlns:converters="clr-namespace:POSChatGPT.Converters"
+             x:Class="POSChatGPT.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converters:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
+            <converters:BottomIndexToColorConverter
+                x:Key="BottomIndexToColorConverter"
+                SelectedColor="{StaticResource BottomBarSelectedColor}"
+                NormalColor="{StaticResource BottomBarColor}" />
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
