@@ -22,16 +22,19 @@ namespace POSChatGPT
 
             builder.Services.AddSingleton<DatabaseService>();
             builder.Services.AddSingleton<SeedDataService>();
+            builder.Services.AddSingleton<ImageStorageService>();
+            builder.Services.AddSingleton<ReceiptHtmlBuilder>();
+            builder.Services.AddSingleton<IReceiptPrinterService, ReceiptPrinterService>();
 
+            builder.Services.AddTransient<PosDesignerViewModel>();
+            builder.Services.AddTransient<MenuItemEditorViewModel>();
 
-            builder.Services.AddSingleton<PosDesignerViewModel>();
-            builder.Services.AddSingleton<MenuItemEditorViewModel>();
-
-            builder.Services.AddSingleton<PosDesignerPage>();
-            builder.Services.AddSingleton<MenuItemEditorPage>();
+            builder.Services.AddTransient<PosDesignerPage>();
+            builder.Services.AddTransient<MenuItemEditorPage>();
 
             builder.Services.AddSingleton<AppShell>();
             builder.Services.AddSingleton<App>();
+
 
 #if DEBUG
             builder.Logging.AddDebug();

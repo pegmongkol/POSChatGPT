@@ -11,6 +11,9 @@ namespace POSChatGPT.ViewModels
     {
         private readonly DatabaseService _databaseService;
         private readonly SeedDataService _seedDataService;
+        private readonly ReceiptHtmlBuilder _receiptHtmlBuilder;
+        private readonly IReceiptPrinterService _receiptPrinterService;
+
 
         [ObservableProperty]
         private string? pageTitle = "ฟีเจอร์การใช้งานของ Pos";
@@ -24,7 +27,11 @@ namespace POSChatGPT.ViewModels
         public ObservableCollection<FeatureCategory> Categories { get; } = new();
         public ObservableCollection<FoodMenuItem> FoodItems { get; } = new();
         public ObservableCollection<QuickActionItem> QuickActions { get; } = new();
+        public ObservableCollection<OrderLineItem> CurrentOrderItems { get; } = new();
 
+        public decimal OrderTotal => CurrentOrderItems.Sum(x => x.LineTotal);
+        public string OrderTotalText => $"฿ {OrderTotal:N2}";
+        public bool HasOrderItems => CurrentOrderItems.Count > 0;
 
         public PosDesignerViewModel(DatabaseService databaseService, SeedDataService seedDataService)
         {
@@ -34,12 +41,28 @@ namespace POSChatGPT.ViewModels
             LoadQuickActions();
         }
 
+        public PosDesignerViewModel(DatabaseService databaseService,SeedDataService seedDataService,ReceiptHtmlBuilder receiptHtmlBuilder,IReceiptPrinterService receiptPrinterService)
+        {
+            _databaseService = databaseService;
+            _seedDataService = seedDataService;
+            _receiptHtmlBuilder = receiptHtmlBuilder;
+            _receiptPrinterService = receiptPrinterService;
+
+            CurrentOrderItems.CollectionChanged += (_, __) =>
+            {
+                OnPropertyChanged(nameof(OrderTotal));
+                OnPropertyChanged(nameof(OrderTotalText));
+                OnPropertyChanged(nameof(HasOrderItems));
+            };
+
+            LoadQuickActions();
+        }
+
         public async Task InitializeAsync()
         {
             await _seedDataService.SeedAsync();
             await LoadCategoriesAsync();
         }
-
         private async Task LoadCategoriesAsync()
         {
             Categories.Clear();
@@ -79,6 +102,7 @@ namespace POSChatGPT.ViewModels
                     Name = item.Name,
                     ImageSource = item.ImageSource,
                     Price = item.Price,
+                    SortOrder = item.SortOrder,
                     IsRemovable = true,
                     IsPlaceholder = false
                 });
@@ -96,46 +120,24 @@ namespace POSChatGPT.ViewModels
                     Name = string.Empty,
                     ImageSource = string.Empty,
                     Price = 0,
+                    SortOrder = 9999,
                     IsRemovable = false,
                     IsPlaceholder = true
                 });
             }
         }
 
+
+
         private void LoadQuickActions()
         {
             QuickActions.Clear();
 
-            QuickActions.Add(new QuickActionItem
-            {
-                Title = "เพิ่มรายการ",
-                IconGlyph = "＋",
-                IsEnabled = true
-            });
-
-            QuickActions.Add(new QuickActionItem
-            {
-                Title = "เพิ่มจำนวน",
-                IconGlyph = "⊕",
-                IsEnabled = true
-            });
-
-            QuickActions.Add(new QuickActionItem
-            {
-                Title = "เพิ่มค่าโปรโมชั่น",
-                IconGlyph = "○",
-                IsEnabled = false
-            });
-
-            QuickActions.Add(new QuickActionItem
-            {
-                Title = "เพิ่มช่องเมนู",
-                IconGlyph = "◉",
-                SubTitle = "จัดวางเมนูให้เหมาะกับหน้าจอ",
-                IsEnabled = true
-            });
+            QuickActions.Add(new QuickActionItem { Title = "เพิ่มเมนู", IconGlyph = "＋", IsEnabled = true });
+            QuickActions.Add(new QuickActionItem { Title = "พิมพ์ใบเสร็จ", IconGlyph = "🖨", IsEnabled = true });
+            QuickActions.Add(new QuickActionItem { Title = "จัดเรียงเมนู", IconGlyph = "↕", IsEnabled = true });
+            QuickActions.Add(new QuickActionItem { Title = "เพิ่มช่องเมนู", IconGlyph = "◉", SubTitle = "จัดวางเมนูให้เหมาะกับหน้าจอ", IsEnabled = true });
         }
-
 
         [RelayCommand]
         private async Task RefreshAsync()
@@ -174,8 +176,39 @@ namespace POSChatGPT.ViewModels
                 return;
             }
 
-            await Shell.Current.DisplayAlert("เมนูอาหาร", $"{item.Name}\nราคา {item.Price:N2} บาท", "ตกลง");
+            AddToOrder(item);
         }
+
+        private void AddToOrder(FoodMenuItem item)
+        {
+            var existing = CurrentOrderItems.FirstOrDefault(x => x.MenuItemId == item.Id);
+            if (existing is null)
+            {
+                var line = new OrderLineItem
+                {
+                    MenuItemId = item.Id,
+                    Name = item.Name,
+                    UnitPrice = item.Price,
+                    Quantity = 1
+                };
+
+                line.PropertyChanged += (_, __) =>
+                {
+                    OnPropertyChanged(nameof(OrderTotal));
+                    OnPropertyChanged(nameof(OrderTotalText));
+                };
+
+                CurrentOrderItems.Add(line);
+            }
+            else
+            {
+                existing.Quantity++;
+            }
+
+            OnPropertyChanged(nameof(OrderTotal));
+            OnPropertyChanged(nameof(OrderTotalText));
+        }
+
 
         [RelayCommand]
         private async Task AddMenuAsync()
@@ -189,6 +222,7 @@ namespace POSChatGPT.ViewModels
             await Shell.Current.GoToAsync($"{nameof(Views.MenuItemEditorPage)}?CategoryId={SelectedCategory.Id}");
         }
 
+
         [RelayCommand]
         private async Task EditMenuAsync(FoodMenuItem? item)
         {
@@ -197,6 +231,27 @@ namespace POSChatGPT.ViewModels
 
             await Shell.Current.GoToAsync($"{nameof(Views.MenuItemEditorPage)}?CategoryId={item.CategoryId}&MenuItemId={item.Id}");
         }
+
+        [RelayCommand]
+        private async Task MoveUpMenuAsync(FoodMenuItem? item)
+        {
+            if (item is null || item.IsPlaceholder || SelectedCategory is null)
+                return;
+
+            await _databaseService.MoveMenuItemAsync(item.Id, SelectedCategory.Id, -1);
+            await LoadMenuItemsAsync(SelectedCategory.Id);
+        }
+
+        [RelayCommand]
+        private async Task MoveDownMenuAsync(FoodMenuItem? item)
+        {
+            if (item is null || item.IsPlaceholder || SelectedCategory is null)
+                return;
+
+            await _databaseService.MoveMenuItemAsync(item.Id, SelectedCategory.Id, 1);
+            await LoadMenuItemsAsync(SelectedCategory.Id);
+        }
+
 
         [RelayCommand]
         private async Task RemoveFoodItemAsync(FoodMenuItem? item)
@@ -217,6 +272,60 @@ namespace POSChatGPT.ViewModels
             if (SelectedCategory is not null)
                 await LoadMenuItemsAsync(SelectedCategory.Id);
         }
+
+        [RelayCommand]
+        private void IncreaseQty(OrderLineItem? line)
+        {
+            if (line is null) return;
+            line.Quantity++;
+            OnPropertyChanged(nameof(OrderTotal));
+            OnPropertyChanged(nameof(OrderTotalText));
+        }
+
+        [RelayCommand]
+        private void DecreaseQty(OrderLineItem? line)
+        {
+            if (line is null) return;
+
+            line.Quantity--;
+            if (line.Quantity <= 0)
+                CurrentOrderItems.Remove(line);
+
+            OnPropertyChanged(nameof(OrderTotal));
+            OnPropertyChanged(nameof(OrderTotalText));
+            OnPropertyChanged(nameof(HasOrderItems));
+        }
+
+        [RelayCommand]
+        private void ClearOrder()
+        {
+            CurrentOrderItems.Clear();
+            OnPropertyChanged(nameof(OrderTotal));
+            OnPropertyChanged(nameof(OrderTotalText));
+            OnPropertyChanged(nameof(HasOrderItems));
+        }
+
+        [RelayCommand]
+        private async Task PrintReceiptAsync()
+        {
+            if (CurrentOrderItems.Count == 0)
+            {
+                await Shell.Current.DisplayAlert("แจ้งเตือน", "ยังไม่มีรายการในบิล", "ตกลง");
+                return;
+            }
+
+            string orderNo = $"POS{DateTime.Now:yyyyMMddHHmmss}";
+            string html = _receiptHtmlBuilder.BuildReceiptHtml(
+                "Pos ChatGPT Restaurant",
+                orderNo,
+                DateTime.Now,
+                CurrentOrderItems.ToList());
+
+            string htmlPath = await _receiptHtmlBuilder.SaveReceiptHtmlAsync(html, orderNo);
+
+            await _receiptPrinterService.PrintHtmlAsync("ใบเสร็จ", htmlPath);
+        }
+
 
         [RelayCommand]
         private async Task StartTrialAsync()

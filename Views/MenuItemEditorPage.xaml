@@ -18,11 +18,52 @@
                     <Label Text="ชื่อเมนู" />
                     <Entry Text="{Binding Name}" TextColor="Black" Placeholder="เช่น ข้าวผัดกุ้ง" />
 
-                    <Label Text="รูปภาพ" />
-                    <Entry Text="{Binding ImageSource}" TextColor="Black" Placeholder="เช่น food_01.jpg" />
-
                     <Label Text="ราคา" />
-                    <Entry Text="{Binding Price}" TextColor="Black" Keyboard="Numeric" Placeholder="0.00" />
+                    <Entry Text="{Binding Price}" Keyboard="Numeric" Placeholder="0.00" />
+
+                    <Label Text="รูปภาพ" />
+
+                    <Border Stroke="{StaticResource BorderColor}"
+                            StrokeThickness="1"
+                            BackgroundColor="White"
+                            HeightRequest="220"
+                            StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Image Source="{Binding ImageSource}"
+                                   Aspect="AspectFill"
+                                   IsVisible="{Binding HasImage}" />
+
+                            <Label Text="ยังไม่มีรูป"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   TextColor="{StaticResource MutedTextColor}"
+                                   IsVisible="{Binding HasImage, Converter={StaticResource InverseBoolConverter}}" />
+                        </Grid>
+                    </Border>
+
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="เลือกรูป"
+                                Command="{Binding PickImageCommand}"
+                                BackgroundColor="{StaticResource SelectedAccentColor}"
+                                TextColor="White" />
+
+                        <Button Text="ถ่ายรูป"
+                                Command="{Binding CapturePhotoCommand}"
+                                BackgroundColor="#4A90E2"
+                                TextColor="White" />
+
+                        <Button Text="ล้างรูป"
+                                Command="{Binding ClearImageCommand}"
+                                BackgroundColor="#B0B0B0"
+                                TextColor="White" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding ImageSource}"
+                           FontSize="12"
+                           TextColor="{StaticResource MutedTextColor}"
+                           LineBreakMode="CharacterWrap" />
+
 
                     <Button Text="บันทึก"
                             Command="{Binding SaveCommand}"

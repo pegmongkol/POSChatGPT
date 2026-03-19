@@ -16,22 +16,25 @@ namespace POSChatGPT.Models
         private int categoryId;
 
         [ObservableProperty]
-        private string? name; // { get; set; }
+        private string name = string.Empty;
 
         [ObservableProperty]
-        private string? imageSource; // { get; set; }
+        private string imageSource = string.Empty;
 
         [ObservableProperty]
         private decimal price;
 
         [ObservableProperty]
-        private bool isRemovable; // { get; set; }
+        private int sortOrder;
+
+        [ObservableProperty]
+        private bool isRemovable = true;
 
         [ObservableProperty]
         private bool isPlaceholder;
 
         public bool HasImage => !string.IsNullOrWhiteSpace(ImageSource);
-
         public string PriceText => Price > 0 ? $"฿ {Price:N2}" : string.Empty;
+
     }
 }

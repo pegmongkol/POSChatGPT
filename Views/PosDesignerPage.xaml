@@ -106,6 +106,54 @@
                             <DataTemplate x:DataType="models:FoodMenuItem">
                                 <Grid WidthRequest="120"
                                     HeightRequest="100">
+                                    <Border IsVisible="{Binding HasImage}"
+        WidthRequest="18"
+        HeightRequest="18"
+        HorizontalOptions="End"
+        VerticalOptions="Start"
+        Margin="4,4,26,0"
+        BackgroundColor="#F5A623"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 9">
+                                        <Label Text="↑"
+           TextColor="White"
+           FontSize="10"
+           FontAttributes="Bold"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"
+           HorizontalTextAlignment="Center"
+           VerticalTextAlignment="Center" />
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveUpMenuCommand}"
+            CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                    </Border>
+
+                                    <Border IsVisible="{Binding HasImage}"
+        WidthRequest="18"
+        HeightRequest="18"
+        HorizontalOptions="End"
+        VerticalOptions="Start"
+        Margin="4"
+        BackgroundColor="#7ED321"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 9">
+                                        <Label Text="↓"
+           TextColor="White"
+           FontSize="10"
+           FontAttributes="Bold"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"
+           HorizontalTextAlignment="Center"
+           VerticalTextAlignment="Center" />
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveDownMenuCommand}"
+            CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                    </Border>
+
 
                                     <Border Stroke="{StaticResource  BorderColor}"
                                             StrokeThickness="1"
@@ -214,158 +262,213 @@
 
             <!-- RIGHT -->
             <Border Grid.Column="2"
-                    Style="{StaticResource  PanelBorderStyle}"
-                    BackgroundColor="{StaticResource  SoftPanelBackgroundColor}">
-                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12">
+        Style="{StaticResource PanelBorderStyle}"
+        BackgroundColor="{StaticResource SoftPanelBackgroundColor}">
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="12">
 
                     <CollectionView Grid.Row="0"
-                                    ItemsSource="{Binding QuickActions}"
-                                    SelectionMode="None">
+                        ItemsSource="{Binding QuickActions}"
+                        SelectionMode="None">
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="models:QuickActionItem">
-                                <Border Style="{StaticResource  ActionBorderStyle}"
-                                        Margin="0,0,0,10"
-                                        Opacity="{Binding IsEnabled, Converter={StaticResource   BoolToOpacityConverter}}">
+                                <Border Style="{StaticResource ActionBorderStyle}"
+                            Margin="0,0,0,10"
+                            Opacity="{Binding IsEnabled, Converter={StaticResource BoolToOpacityConverter}}">
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-
                                         <VerticalStackLayout Spacing="2">
                                             <Label Text="{Binding Title}"
-                                                   FontSize="16"
-                                                   TextColor="{StaticResource  BodyTextColor}" />
+                                       FontSize="16"
+                                       TextColor="{StaticResource BodyTextColor}" />
 
                                             <Label Text="{Binding SubTitle}"
-                                                   FontSize="12"
-                                                   TextColor="{StaticResource  MutedTextColor}"
-                                                   IsVisible="{Binding HasSubTitle}" />
+                                       FontSize="12"
+                                       TextColor="{StaticResource MutedTextColor}"
+                                       IsVisible="{Binding HasSubTitle}" />
                                         </VerticalStackLayout>
 
                                         <Label Grid.Column="1"
-                                               Text="{Binding IconGlyph}"
-                                               VerticalOptions="Center"
-                                               FontSize="16"
-                                               TextColor="#9A9A9A" />
-                                        
+                                   Text="{Binding IconGlyph}"
+                                   VerticalOptions="Center"
+                                   FontSize="16"
+                                   TextColor="#9A9A9A" />
                                     </Grid>
-                                    
                                 </Border>
-                                
                             </DataTemplate>
-                            
                         </CollectionView.ItemTemplate>
-
                     </CollectionView>
 
-                    <Label Grid.Row="1"
-                           Text="*ข้อมูลตัวอย่างจากรูปต้นฉบับ"
-                           FontSize="12"
-                           TextColor="{StaticResource  MutedTextColor}" />
-                    <Button Grid.Row="2"
-                        Text="เพิ่มเมนู"
-                        Command="{Binding AddMenuCommand}"
-                        HeightRequest="48"
-                        FontAttributes="Bold"
-                        BackgroundColor="{StaticResource SelectedAccentColor}"
-                        TextColor="White"
-                        CornerRadius="8" />
+                    <Button Grid.Row="1"
+                Text="เพิ่มเมนู"
+                Command="{Binding AddMenuCommand}"
+                HeightRequest="48"
+                FontAttributes="Bold"
+                BackgroundColor="{StaticResource SelectedAccentColor}"
+                TextColor="White"
+                CornerRadius="8" />
 
-                    <Button Grid.Row="3"
-                            Text="ทดลองใช้ฟรี"
-                            Command="{Binding StartTrialCommand}"
-                            VerticalOptions="End"
-                            HeightRequest="48"
-                            FontAttributes="Bold"
-                            BackgroundColor="White"
-                            TextColor="{StaticResource  SelectedAccentColor}"
-                            BorderColor="#B7D886"
-                            BorderWidth="2"
-                            CornerRadius="8" />
-                    <Grid Grid.Row="4"
-                          ColumnDefinitions="*,*,*,*,*"
-                          HeightRequest="56">
+                    <Button Grid.Row="2"
+                Text="พิมพ์ใบเสร็จ"
+                Command="{Binding PrintReceiptCommand}"
+                HeightRequest="48"
+                FontAttributes="Bold"
+                BackgroundColor="#4A90E2"
+                TextColor="White"
+                CornerRadius="8" />
+
+                    <Border Grid.Row="3"
+                Style="{StaticResource PanelBorderStyle}"
+                BackgroundColor="White">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="รายการสั่งซื้อ"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TitleTextColor}" />
+
+                            <CollectionView ItemsSource="{Binding CurrentOrderItems}"
+                                HeightRequest="260"
+                                SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:OrderLineItem">
+                                        <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label Text="{Binding Name}"
+                                           FontSize="14"
+                                           TextColor="{StaticResource BodyTextColor}" />
+                                                <Label Text="{Binding LineTotalText, StringFormat='รวม {0} บาท'}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource MutedTextColor}" />
+                                            </VerticalStackLayout>
+
+                                            <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                                <Button Text="-"
+                                            WidthRequest="32"
+                                            HeightRequest="32"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DecreaseQtyCommand}"
+                                            CommandParameter="{Binding .}" />
+                                                <Label Text="{Binding Quantity}"
+                                           VerticalOptions="Center"
+                                           WidthRequest="24"
+                                           HorizontalTextAlignment="Center" />
+                                                <Button Text="+"
+                                            WidthRequest="32"
+                                            HeightRequest="32"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IncreaseQtyCommand}"
+                                            CommandParameter="{Binding .}" />
+                                            </HorizontalStackLayout>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="ยอดรวม"
+                           FontAttributes="Bold"
+                           FontSize="16" />
+                                <Label Grid.Column="1"
+                           Text="{Binding OrderTotalText}"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="{StaticResource SelectedAccentColor}" />
+                            </Grid>
+
+                            <Button Text="ล้างบิล"
+                        Command="{Binding ClearOrderCommand}"
+                        BackgroundColor="#B0B0B0"
+                        TextColor="White" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Grid.Row="4"
+               Text="*แตะเมนูอาหารเพื่อเพิ่มเข้าบิล"
+               FontSize="12"
+               TextColor="{StaticResource MutedTextColor}" />
+
+                    <Grid Grid.Row="5"
+              ColumnDefinitions="*,*,*,*,*"
+              HeightRequest="56">
 
                         <Border Grid.Column="0"
-                                BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource   BottomIndexToColorConverter}, ConverterParameter=0}"
-                                StrokeThickness="0">
+                    BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource BottomIndexToColorConverter}, ConverterParameter=0}"
+                    StrokeThickness="0">
                             <Label Text="🍽"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"
-                                   TextColor="White" />
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="White" />
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Command="{Binding SelectBottomMenuCommand}"
-                                    CommandParameter="0" />
+                        Command="{Binding SelectBottomMenuCommand}"
+                        CommandParameter="0" />
                             </Border.GestureRecognizers>
                         </Border>
 
                         <Border Grid.Column="1"
-                                BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource   BottomIndexToColorConverter}, ConverterParameter=1}"
-                                StrokeThickness="0">
+                    BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource BottomIndexToColorConverter}, ConverterParameter=1}"
+                    StrokeThickness="0">
                             <Label Text="🥣"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"
-                                   TextColor="White" />
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="White" />
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Command="{Binding SelectBottomMenuCommand}"
-                                    CommandParameter="1" />
+                        Command="{Binding SelectBottomMenuCommand}"
+                        CommandParameter="1" />
                             </Border.GestureRecognizers>
                         </Border>
 
                         <Border Grid.Column="2"
-                                BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource  BottomIndexToColorConverter}, ConverterParameter=2}"
-                                StrokeThickness="0">
+                    BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource BottomIndexToColorConverter}, ConverterParameter=2}"
+                    StrokeThickness="0">
                             <Label Text="🥤"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"
-                                   TextColor="White" />
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="White" />
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Command="{Binding SelectBottomMenuCommand}"
-                                    CommandParameter="2" />
+                        Command="{Binding SelectBottomMenuCommand}"
+                        CommandParameter="2" />
                             </Border.GestureRecognizers>
                         </Border>
 
                         <Border Grid.Column="3"
-                                BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource  BottomIndexToColorConverter}, ConverterParameter=3}"
-                                StrokeThickness="0">
+                    BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource BottomIndexToColorConverter}, ConverterParameter=3}"
+                    StrokeThickness="0">
                             <VerticalStackLayout HorizontalOptions="Center"
-                                                 VerticalOptions="Center"
-                                                 Spacing="0">
+                                     VerticalOptions="Center"
+                                     Spacing="0">
                                 <Label Text="04"
-                                       HorizontalTextAlignment="Center"
-                                       TextColor="White"
-                                       FontSize="18"
-                                       FontAttributes="Bold" />
+                           HorizontalTextAlignment="Center"
+                           TextColor="White"
+                           FontSize="18"
+                           FontAttributes="Bold" />
                                 <Label Text="เมนู 4"
-                                       HorizontalTextAlignment="Center"
-                                       TextColor="White"
-                                       FontSize="10" />
+                           HorizontalTextAlignment="Center"
+                           TextColor="White"
+                           FontSize="10" />
                             </VerticalStackLayout>
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Command="{Binding SelectBottomMenuCommand}"
-                                    CommandParameter="3" />
+                        Command="{Binding SelectBottomMenuCommand}"
+                        CommandParameter="3" />
                             </Border.GestureRecognizers>
                         </Border>
 
                         <Border Grid.Column="4"
-                                BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource  BottomIndexToColorConverter}, ConverterParameter=4}"
-                                StrokeThickness="0">
+                    BackgroundColor="{Binding SelectedBottomIndex, Converter={StaticResource BottomIndexToColorConverter}, ConverterParameter=4}"
+                    StrokeThickness="0">
                             <Label Text="🧾"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"
-                                   TextColor="White" />
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="White" />
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Command="{Binding SelectBottomMenuCommand}"
-                                    CommandParameter="4" />
+                        Command="{Binding SelectBottomMenuCommand}"
+                        CommandParameter="4" />
                             </Border.GestureRecognizers>
                         </Border>
-
                     </Grid>
-
                 </Grid>
-                
+
+
             </Border>
         </Grid>
 
