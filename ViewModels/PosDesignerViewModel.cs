@@ -14,6 +14,9 @@ namespace POSChatGPT.ViewModels
         private readonly ReceiptHtmlBuilder _receiptHtmlBuilder;
         private readonly IReceiptPrinterService _receiptPrinterService;
 
+        private readonly PrinterSettingsService _printerSettingsService;
+        private readonly IEscPosPrinterService _escPosPrinterService;
+
 
         [ObservableProperty]
         private string? pageTitle = "ฟีเจอร์การใช้งานของ Pos";
@@ -33,20 +36,20 @@ namespace POSChatGPT.ViewModels
         public string OrderTotalText => $"฿ {OrderTotal:N2}";
         public bool HasOrderItems => CurrentOrderItems.Count > 0;
 
-        public PosDesignerViewModel(DatabaseService databaseService, SeedDataService seedDataService)
-        {
-            _databaseService = databaseService;
-            _seedDataService = seedDataService;
-
-            LoadQuickActions();
-        }
-
-        public PosDesignerViewModel(DatabaseService databaseService,SeedDataService seedDataService,ReceiptHtmlBuilder receiptHtmlBuilder,IReceiptPrinterService receiptPrinterService)
+        public PosDesignerViewModel(
+     DatabaseService databaseService,
+     SeedDataService seedDataService,
+     ReceiptHtmlBuilder receiptHtmlBuilder,
+     IReceiptPrinterService receiptPrinterService,
+     PrinterSettingsService printerSettingsService,
+     IEscPosPrinterService escPosPrinterService)
         {
             _databaseService = databaseService;
             _seedDataService = seedDataService;
             _receiptHtmlBuilder = receiptHtmlBuilder;
             _receiptPrinterService = receiptPrinterService;
+            _printerSettingsService = printerSettingsService;
+            _escPosPrinterService = escPosPrinterService;
 
             CurrentOrderItems.CollectionChanged += (_, __) =>
             {
@@ -54,6 +57,7 @@ namespace POSChatGPT.ViewModels
                 OnPropertyChanged(nameof(OrderTotalText));
                 OnPropertyChanged(nameof(HasOrderItems));
             };
+
 
             LoadQuickActions();
         }
@@ -137,6 +141,47 @@ namespace POSChatGPT.ViewModels
             QuickActions.Add(new QuickActionItem { Title = "พิมพ์ใบเสร็จ", IconGlyph = "🖨", IsEnabled = true });
             QuickActions.Add(new QuickActionItem { Title = "จัดเรียงเมนู", IconGlyph = "↕", IsEnabled = true });
             QuickActions.Add(new QuickActionItem { Title = "เพิ่มช่องเมนู", IconGlyph = "◉", SubTitle = "จัดวางเมนูให้เหมาะกับหน้าจอ", IsEnabled = true });
+        }
+
+        [RelayCommand]        private async Task OpenPrinterSettingsAsync()
+        {
+            await Shell.Current.GoToAsync(nameof(Views.PrinterSettingsPage));
+        }
+
+        [RelayCommand]
+        private async Task PrintEscPosReceiptAsync()
+        {
+            if (CurrentOrderItems.Count == 0)
+            {
+                await Shell.Current.DisplayAlert("แจ้งเตือน", "ยังไม่มีรายการในบิล", "ตกลง");
+                return;
+            }
+
+            var settings = _printerSettingsService.Load();
+            if (string.IsNullOrWhiteSpace(settings.BluetoothAddress))
+            {
+                await Shell.Current.DisplayAlert("แจ้งเตือน", "กรุณาตั้งค่าเครื่องพิมพ์ก่อน", "ตกลง");
+                return;
+            }
+
+            string orderNo = $"POS{DateTime.Now:yyyyMMddHHmmss}";
+
+            try
+            {
+                await _escPosPrinterService.PrintReceiptAsync(
+                    settings.BluetoothAddress,
+                    "Ocha Demo Restaurant",
+                    orderNo,
+                    DateTime.Now,
+                    CurrentOrderItems.ToList(),
+                    settings.CharsPerLine);
+
+                await Shell.Current.DisplayAlert("สำเร็จ", "ส่งงานพิมพ์ไปยังเครื่องพิมพ์แล้ว", "ตกลง");
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlert("พิมพ์ไม่สำเร็จ", ex.Message, "ตกลง");
+            }
         }
 
         [RelayCommand]

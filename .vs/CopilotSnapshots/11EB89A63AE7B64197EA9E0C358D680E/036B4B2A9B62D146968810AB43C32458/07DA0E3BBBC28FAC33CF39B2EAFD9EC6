@@ -1,0 +1,23 @@
+﻿using POSChatGPT.Models;
+namespace POSChatGPT.Services
+{
+    public class EscPosPrinterService : IEscPosPrinterService
+    {
+        public Task<IReadOnlyList<PrinterDeviceInfo>> GetPairedBluetoothPrintersAsync()
+        {
+            IReadOnlyList<PrinterDeviceInfo> result = Array.Empty<PrinterDeviceInfo>();
+            return Task.FromResult(result);
+        }
+
+        public Task PrintReceiptAsync(
+            string printerAddress,
+            string storeName,
+            string orderNo,
+            DateTime printedAt,
+            IReadOnlyCollection<OrderLineItem> items,
+            int charsPerLine = 32)
+        {
+            throw new NotSupportedException("ESC/POS Bluetooth version นี้รองรับ Android ก่อน");
+        }
+    }
+}

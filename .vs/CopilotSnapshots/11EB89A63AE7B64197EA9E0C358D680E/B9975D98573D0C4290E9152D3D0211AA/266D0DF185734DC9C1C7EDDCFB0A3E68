@@ -1,0 +1,58 @@
+﻿using ESCPOS_NET.Emitters;
+using POSChatGPT.Models;
+
+namespace POSChatGPT.Services
+{
+    public class EscPosReceiptBuilder
+    {
+        public byte[] BuildReceipt(
+            string storeName,
+            string orderNo,
+            DateTime printedAt,
+            IReadOnlyCollection<OrderLineItem> items)
+        {
+            var e = new EPSON();
+            var bytes = new List<byte>();
+
+            decimal subtotal = items.Sum(x => x.LineTotal);
+            decimal vat = Math.Round(subtotal * 0.07m, 2);
+            decimal grandTotal = subtotal;
+
+            bytes.AddRange(e.Initialize());
+            bytes.AddRange(e.CenterAlign());
+            bytes.AddRange(e.SetStyles(PrintStyle.Bold | PrintStyle.DoubleHeight | PrintStyle.DoubleWidth));
+            bytes.AddRange(e.PrintLine(storeName));
+            bytes.AddRange(e.SetStyles(PrintStyle.None));
+            bytes.AddRange(e.PrintLine("ใบเสร็จรับเงิน / RECEIPT"));
+            bytes.AddRange(e.PrintLine($"เลขที่: {orderNo}"));
+            bytes.AddRange(e.PrintLine($"วันที่: {printedAt:dd/MM/yyyy HH:mm:ss}"));
+            bytes.AddRange(e.PrintLine("--------------------------------"));
+
+            bytes.AddRange(e.LeftAlign());
+
+            foreach (var item in items)
+            {
+                bytes.AddRange(e.PrintLine(item.Name));
+                bytes.AddRange(e.PrintLine($"{item.Quantity} x {item.UnitPrice:N2}".PadRight(20) + $"{item.LineTotal:N2}".PadLeft(12)));
+            }
+
+            bytes.AddRange(e.PrintLine("--------------------------------"));
+            bytes.AddRange(e.PrintLine($"รวม".PadRight(20) + $"{subtotal:N2}".PadLeft(12)));
+            bytes.AddRange(e.PrintLine($"VAT 7%".PadRight(20) + $"{vat:N2}".PadLeft(12)));
+
+            bytes.AddRange(e.SetStyles(PrintStyle.Bold));
+            bytes.AddRange(e.PrintLine($"ยอดสุทธิ".PadRight(20) + $"{grandTotal:N2}".PadLeft(12)));
+            bytes.AddRange(e.SetStyles(PrintStyle.None));
+
+            bytes.AddRange(e.PrintLine("--------------------------------"));
+            bytes.AddRange(e.CenterAlign());
+            bytes.AddRange(e.PrintLine("ขอบคุณที่ใช้บริการ"));
+            bytes.AddRange(e.PrintLine(""));
+
+            bytes.AddRange(e.FeedLines(4));
+            bytes.AddRange(e.PartialCut());
+            return bytes.ToArray();
+        }
+
+    }
+}

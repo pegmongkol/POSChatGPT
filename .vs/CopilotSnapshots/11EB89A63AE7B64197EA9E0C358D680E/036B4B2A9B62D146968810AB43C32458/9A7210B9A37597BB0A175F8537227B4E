@@ -1,0 +1,24 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace POSChatGPT.Models
+{
+    public partial class PrinterSettings : ObservableObject
+    {
+        [ObservableProperty]
+        private string printerName = string.Empty;
+
+        [ObservableProperty]
+        private string bluetoothAddress = string.Empty;
+
+        [ObservableProperty]
+        private bool isBluetoothPrinter = true;
+
+        public bool IsConfigured => !string.IsNullOrWhiteSpace(BluetoothAddress);
+    }
+
+}

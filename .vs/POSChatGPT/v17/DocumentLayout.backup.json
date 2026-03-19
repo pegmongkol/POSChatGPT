@@ -3,60 +3,16 @@
   "WorkspaceRootPath": "H:\\Projects\\POSChatGPT\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\viewmodels\\posdesignerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:viewmodels\\posdesignerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\services\\receipthtmlbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:services\\receipthtmlbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\services\\ireceiptprinterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:services\\ireceiptprinterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\views\\posdesignerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:views\\posdesignerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\views\\menuitemeditorpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:views\\menuitemeditorpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\viewmodels\\menuitemeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:viewmodels\\menuitemeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\platforms\\android\\services\\receiptprinterservice.android.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:platforms\\android\\services\\receiptprinterservice.android.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\services\\receiptprinterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:services\\receiptprinterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\services\\imagestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:services\\imagestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\models\\foodmenuitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:models\\foodmenuitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\viewmodels\\printersettingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:viewmodels\\printersettingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\models\\orderlineitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:models\\orderlineitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\poschatgpt.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:poschatgpt.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|h:\\projects\\poschatgpt\\services\\escposprinterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2CD1D695-F7A3-4503-ACFF-2B480323EECD}|POSChatGPT.csproj|solutionrelative:services\\escposprinterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -66,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 13,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -82,184 +38,41 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "PosDesignerPage.xaml",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Views\\PosDesignerPage.xaml",
-              "RelativeDocumentMoniker": "Views\\PosDesignerPage.xaml",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Views\\PosDesignerPage.xaml",
-              "RelativeToolTip": "Views\\PosDesignerPage.xaml",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAIwC4BAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-03-19T08:29:21.501Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "MenuItemEditorViewModel.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\ViewModels\\MenuItemEditorViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\MenuItemEditorViewModel.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\ViewModels\\MenuItemEditorViewModel.cs",
-              "RelativeToolTip": "ViewModels\\MenuItemEditorViewModel.cs",
-              "ViewState": "AgIAAJUAAAAAAAAAAAAIwNcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T08:09:59.269Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "DatabaseService.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Services\\DatabaseService.cs",
-              "RelativeDocumentMoniker": "Services\\DatabaseService.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Services\\DatabaseService.cs",
-              "RelativeToolTip": "Services\\DatabaseService.cs",
-              "ViewState": "AgIAAGcAAAAAAAAAAAAmwIQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T08:07:28.405Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "POSChatGPT",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\POSChatGPT.csproj",
-              "RelativeDocumentMoniker": "POSChatGPT.csproj",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\POSChatGPT.csproj",
-              "RelativeToolTip": "POSChatGPT.csproj",
-              "ViewState": "AgIAAE4AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-03-19T08:01:33.823Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "ReceiptPrinterService.android.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Platforms\\Android\\Services\\ReceiptPrinterService.android.cs",
-              "RelativeDocumentMoniker": "Platforms\\Android\\Services\\ReceiptPrinterService.android.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Platforms\\Android\\Services\\ReceiptPrinterService.android.cs",
-              "RelativeToolTip": "Platforms\\Android\\Services\\ReceiptPrinterService.android.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAD4vzIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T07:50:31.681Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "IReceiptPrinterService.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Services\\IReceiptPrinterService.cs",
-              "RelativeDocumentMoniker": "Services\\IReceiptPrinterService.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Services\\IReceiptPrinterService.cs",
-              "RelativeToolTip": "Services\\IReceiptPrinterService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Title": "EscPosPrinterService.cs",
+              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Services\\EscPosPrinterService.cs",
+              "RelativeDocumentMoniker": "Services\\EscPosPrinterService.cs",
+              "ToolTip": "H:\\Projects\\POSChatGPT\\Services\\EscPosPrinterService.cs",
+              "RelativeToolTip": "Services\\EscPosPrinterService.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T07:29:36.876Z",
+              "WhenOpened": "2026-03-19T11:07:50.364Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "ReceiptHtmlBuilder.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Services\\ReceiptHtmlBuilder.cs",
-              "RelativeDocumentMoniker": "Services\\ReceiptHtmlBuilder.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Services\\ReceiptHtmlBuilder.cs",
-              "RelativeToolTip": "Services\\ReceiptHtmlBuilder.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T07:26:05.774Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "PosDesignerViewModel.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\ViewModels\\PosDesignerViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\PosDesignerViewModel.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\ViewModels\\PosDesignerViewModel.cs",
-              "RelativeToolTip": "ViewModels\\PosDesignerViewModel.cs",
-              "ViewState": "AgIAADYBAAAAAAAAAAAWwD4BAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T08:20:12.829Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MenuItemEditorPage.xaml",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Views\\MenuItemEditorPage.xaml",
-              "RelativeDocumentMoniker": "Views\\MenuItemEditorPage.xaml",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Views\\MenuItemEditorPage.xaml",
-              "RelativeToolTip": "Views\\MenuItemEditorPage.xaml",
-              "ViewState": "AgIAACEAAAAAAAAAAAAIwEYAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-03-19T08:16:42.549Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "MauiProgram.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\MauiProgram.cs",
-              "RelativeDocumentMoniker": "MauiProgram.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\MauiProgram.cs",
-              "RelativeToolTip": "MauiProgram.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABwAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T08:33:17.87Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ReceiptPrinterService.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Services\\ReceiptPrinterService.cs",
-              "RelativeDocumentMoniker": "Services\\ReceiptPrinterService.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Services\\ReceiptPrinterService.cs",
-              "RelativeToolTip": "Services\\ReceiptPrinterService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T07:30:46.743Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ImageStorageService.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Services\\ImageStorageService.cs",
-              "RelativeDocumentMoniker": "Services\\ImageStorageService.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Services\\ImageStorageService.cs",
-              "RelativeToolTip": "Services\\ImageStorageService.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAowC4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T07:24:41.82Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "FoodMenuItem.cs",
-              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Models\\FoodMenuItem.cs",
-              "RelativeDocumentMoniker": "Models\\FoodMenuItem.cs",
-              "ToolTip": "H:\\Projects\\POSChatGPT\\Models\\FoodMenuItem.cs",
-              "RelativeToolTip": "Models\\FoodMenuItem.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAQwB4AAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T07:23:51.685Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
               "Title": "OrderLineItem.cs",
               "DocumentMoniker": "H:\\Projects\\POSChatGPT\\Models\\OrderLineItem.cs",
               "RelativeDocumentMoniker": "Models\\OrderLineItem.cs",
               "ToolTip": "H:\\Projects\\POSChatGPT\\Models\\OrderLineItem.cs",
               "RelativeToolTip": "Models\\OrderLineItem.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-19T07:21:47.326Z",
+              "WhenOpened": "2026-03-19T10:35:25.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PrinterSettingsViewModel.cs",
+              "DocumentMoniker": "H:\\Projects\\POSChatGPT\\ViewModels\\PrinterSettingsViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PrinterSettingsViewModel.cs",
+              "ToolTip": "H:\\Projects\\POSChatGPT\\ViewModels\\PrinterSettingsViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PrinterSettingsViewModel.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAwwC0AAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T10:33:02.508Z",
               "EditorCaption": ""
             }
           ]

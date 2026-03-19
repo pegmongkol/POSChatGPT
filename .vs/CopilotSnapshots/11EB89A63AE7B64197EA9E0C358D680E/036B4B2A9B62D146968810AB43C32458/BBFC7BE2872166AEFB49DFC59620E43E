@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="POSChatGPT.Views.PrinterSettingsPage"
+             xmlns:models="clr-namespace:POSChatGPT.Models"
+             xmlns:viewModels="clr-namespace:POSChatGPT.ViewModels"
+             x:DataType="viewModels:PrinterSettingsViewModel"
+             Title="ตั้งค่าเครื่องพิมพ์"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="ตั้งค่าเครื่องพิมพ์ ESC/POS"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TitleTextColor}" />
+
+            <Button Text="โหลดรายการเครื่องพิมพ์ Bluetooth"
+                    Command="{Binding LoadDevicesCommand}"
+                    BackgroundColor="{StaticResource SelectedAccentColor}"
+                    TextColor="White" />
+
+            <Border Style="{StaticResource PanelBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="เครื่องพิมพ์ที่เลือก" FontAttributes="Bold" />
+                    <Label Text="{Binding SelectedPrinterName}" />
+                    <Label Text="{Binding SelectedPrinterAddress}"
+                           FontSize="12"
+                           TextColor="{StaticResource MutedTextColor}" />
+
+                    <CollectionView ItemsSource="{Binding Devices}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:PrinterDeviceInfo">
+                                <Border Stroke="{StaticResource BorderColor}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8"
+                                        BackgroundColor="White"
+                                        Padding="12"
+                                        Margin="0,0,0,10">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Address}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource MutedTextColor}" />
+                                    </VerticalStackLayout>
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectDeviceCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="บันทึก"
+                                Command="{Binding SaveCommand}"
+                                BackgroundColor="#4A90E2"
+                                TextColor="White" />
+                        <Button Text="ล้างค่า"
+                                Command="{Binding ClearCommand}"
+                                BackgroundColor="#B0B0B0"
+                                TextColor="White" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

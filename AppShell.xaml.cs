@@ -8,6 +8,8 @@ namespace POSChatGPT
             InitializeComponent();
 
             Routing.RegisterRoute(nameof(MenuItemEditorPage), typeof(MenuItemEditorPage));
+            Routing.RegisterRoute(nameof(PrinterSettingsPage), typeof(PrinterSettingsPage));
+
 
         }
     }

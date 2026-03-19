@@ -1,0 +1,33 @@
+﻿using POSChatGPT.Models;
+
+namespace POSChatGPT.Services
+{
+    public class PrinterSettingsService
+    {
+        private const string PrinterNameKey = "printer_name";
+        private const string PrinterAddressKey = "printer_bluetooth_address";
+
+        public PrinterSettings Load()
+        {
+            return new PrinterSettings
+            {
+                PrinterName = Preferences.Default.Get(PrinterNameKey, string.Empty),
+                BluetoothAddress = Preferences.Default.Get(PrinterAddressKey, string.Empty),
+                IsBluetoothPrinter = true
+            };
+        }
+
+        public void Save(PrinterSettings settings)
+        {
+            Preferences.Default.Set(PrinterNameKey, settings.PrinterName ?? string.Empty);
+            Preferences.Default.Set(PrinterAddressKey, settings.BluetoothAddress ?? string.Empty);
+        }
+
+        public void Clear()
+        {
+            Preferences.Default.Remove(PrinterNameKey);
+            Preferences.Default.Remove(PrinterAddressKey);
+        }
+    }
+
+}

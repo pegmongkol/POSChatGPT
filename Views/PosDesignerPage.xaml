@@ -264,7 +264,7 @@
             <Border Grid.Column="2"
         Style="{StaticResource PanelBorderStyle}"
         BackgroundColor="{StaticResource SoftPanelBackgroundColor}">
-                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="12">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="12">
 
                     <CollectionView Grid.Row="0"
                         ItemsSource="{Binding QuickActions}"
@@ -298,24 +298,34 @@
                     </CollectionView>
 
                     <Button Grid.Row="1"
-                Text="เพิ่มเมนู"
-                Command="{Binding AddMenuCommand}"
-                HeightRequest="48"
-                FontAttributes="Bold"
-                BackgroundColor="{StaticResource SelectedAccentColor}"
-                TextColor="White"
-                CornerRadius="8" />
+                        Text="เพิ่มเมนู"
+                        Command="{Binding AddMenuCommand}"
+                        HeightRequest="48"
+                        FontAttributes="Bold"
+                        BackgroundColor="{StaticResource SelectedAccentColor}"
+                        TextColor="White"
+                        CornerRadius="8" />
 
                     <Button Grid.Row="2"
-                Text="พิมพ์ใบเสร็จ"
-                Command="{Binding PrintReceiptCommand}"
-                HeightRequest="48"
-                FontAttributes="Bold"
-                BackgroundColor="#4A90E2"
-                TextColor="White"
-                CornerRadius="8" />
+                        Text="ตั้งค่าเครื่องพิมพ์"
+                        Command="{Binding OpenPrinterSettingsCommand}"
+                        HeightRequest="48"
+                        FontAttributes="Bold"
+                        BackgroundColor="#F5A623"
+                        TextColor="White"
+                        CornerRadius="8" />
 
-                    <Border Grid.Row="3"
+                    <Button Grid.Row="3"
+                        Text="พิมพ์ใบเสร็จ ESC/POS"
+                        Command="{Binding PrintEscPosReceiptCommand}"
+                        HeightRequest="48"
+                        FontAttributes="Bold"
+                        BackgroundColor="#4A90E2"
+                        TextColor="White"
+                        CornerRadius="8" />
+
+
+                    <Border Grid.Row="4"
                 Style="{StaticResource PanelBorderStyle}"
                 BackgroundColor="White">
                         <VerticalStackLayout Spacing="8">
