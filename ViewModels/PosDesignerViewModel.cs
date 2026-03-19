@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using POSChatGPT.Models;
+using POSChatGPT.Services;
 using System.Collections.ObjectModel;
 
 
@@ -8,63 +9,95 @@ namespace POSChatGPT.ViewModels
 {
     public partial class PosDesignerViewModel : ObservableObject
     {
-        [ObservableProperty]
-        private string? pageTitle;// { get; set; } = "ฟีเจอร์การใช้งานของ Pos";
+        private readonly DatabaseService _databaseService;
+        private readonly SeedDataService _seedDataService;
 
         [ObservableProperty]
-        private int? selectedBottomIndex; //{ get; set; } = 3;
+        private string? pageTitle = "ฟีเจอร์การใช้งานของ Pos";
+
+        [ObservableProperty]
+        private int? selectedBottomIndex = 3;
+
+        [ObservableProperty]
+        private FeatureCategory? selectedCategory;
+
         public ObservableCollection<FeatureCategory> Categories { get; } = new();
         public ObservableCollection<FoodMenuItem> FoodItems { get; } = new();
         public ObservableCollection<QuickActionItem> QuickActions { get; } = new();
 
 
-        public PosDesignerViewModel()
+        public PosDesignerViewModel(DatabaseService databaseService, SeedDataService seedDataService)
         {
-            PageTitle = "ฟีเจอร์การใช้งานของ Pos";
-            SelectedBottomIndex = 3;
-            LoadCategories();
-            LoadFoodItems();
-            LoadQuickActions();
+            _databaseService = databaseService;
+            _seedDataService = seedDataService;
 
+            LoadQuickActions();
         }
 
-        private void LoadCategories()
+        public async Task InitializeAsync()
+        {
+            await _seedDataService.SeedAsync();
+            await LoadCategoriesAsync();
+        }
+
+        private async Task LoadCategoriesAsync()
         {
             Categories.Clear();
 
-            Categories.Add(new FeatureCategory { Title = "ระบบออกแบบเมนู", IsSelected = true });
-            Categories.Add(new FeatureCategory { Title = "ระบบจัดการโต๊ะ" });
-            Categories.Add(new FeatureCategory { Title = "ระบบจัดการออเดอร์" });
-            Categories.Add(new FeatureCategory { Title = "ระบบชำระเงิน" });
-            Categories.Add(new FeatureCategory { Title = "ระบบรายงานการขาย" });
-            Categories.Add(new FeatureCategory { Title = "ระบบจัดการสินค้าคงคลัง" });
-            Categories.Add(new FeatureCategory { Title = "ระบบจัดการพนักงาน" });
-            Categories.Add(new FeatureCategory { Title = "ระบบจัดการสาขา" });
+            var categories = await _databaseService.GetCategoriesAsync();
+
+            foreach (var item in categories)
+            {
+                Categories.Add(new FeatureCategory
+                {
+                    Id = item.Id,
+                    Title = item.Name,
+                    IsSelected = false
+                });
+            }
+
+            if (Categories.Count > 0)
+            {
+                Categories[0].IsSelected = true;
+                SelectedCategory = Categories[0];
+                await LoadMenuItemsAsync(Categories[0].Id);
+            }
         }
-        private void LoadFoodItems()
+
+        private async Task LoadMenuItemsAsync(int categoryId)
         {
             FoodItems.Clear();
 
-            FoodItems.Add(new FoodMenuItem { Name = "ส้มตำ", ImageSource = "food_01.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ข้าวผัดหมู", ImageSource = "food_02.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ผัดไทย", ImageSource = "food_03.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ต้มยำกุ้ง", ImageSource = "food_04.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ไก่ย่าง", ImageSource = "food_05.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ผัดพักบุ้งไฟแดง", ImageSource = "food_06.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ข้าวหน้าปลาไหล", ImageSource = "food_07.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ข้าวหมูทอด", ImageSource = "food_08.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "แกงเขียวหวาน", ImageSource = "food_09.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "สปาเก็ตติ้", ImageSource = "food_10.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "สาคูลำใย", ImageSource = "food_11.jpg" });
-            FoodItems.Add(new FoodMenuItem { Name = "ข้าวเหนียวมะม่วง", ImageSource = "food_12.jpg" });
+            var items = await _databaseService.GetMenuItemsByCategoryAsync(categoryId);
 
-            for (int i = 0; i < 13; i++)
+            foreach (var item in items)
             {
                 FoodItems.Add(new FoodMenuItem
                 {
+                    Id = item.Id,
+                    CategoryId = item.CategoryId,
+                    Name = item.Name,
+                    ImageSource = item.ImageSource,
+                    Price = item.Price,
+                    IsRemovable = true,
+                    IsPlaceholder = false
+                });
+            }
+
+            int targetGridCount = 25;
+            int remain = Math.Max(0, targetGridCount - FoodItems.Count);
+
+            for (int i = 0; i < remain; i++)
+            {
+                FoodItems.Add(new FoodMenuItem
+                {
+                    Id = 0,
+                    CategoryId = categoryId,
                     Name = string.Empty,
                     ImageSource = string.Empty,
-                    IsRemovable = false
+                    Price = 0,
+                    IsRemovable = false,
+                    IsPlaceholder = true
                 });
             }
         }
@@ -76,7 +109,7 @@ namespace POSChatGPT.ViewModels
             QuickActions.Add(new QuickActionItem
             {
                 Title = "เพิ่มรายการ",
-                IconGlyph = "⚙",
+                IconGlyph = "＋",
                 IsEnabled = true
             });
 
@@ -98,13 +131,21 @@ namespace POSChatGPT.ViewModels
             {
                 Title = "เพิ่มช่องเมนู",
                 IconGlyph = "◉",
-                SubTitle = "ซ่อนเมนูที่ไม่สะดุดสายตา",
+                SubTitle = "จัดวางเมนูให้เหมาะกับหน้าจอ",
                 IsEnabled = true
             });
         }
 
+
         [RelayCommand]
-        private void SelectCategory(FeatureCategory? category)
+        private async Task RefreshAsync()
+        {
+            if (SelectedCategory is not null)
+                await LoadMenuItemsAsync(SelectedCategory.Id);
+        }
+
+        [RelayCommand]
+        private async Task SelectCategoryAsync(FeatureCategory? category)
         {
             if (category is null)
                 return;
@@ -113,48 +154,74 @@ namespace POSChatGPT.ViewModels
                 item.IsSelected = false;
 
             category.IsSelected = true;
+            SelectedCategory = category;
+
+            await LoadMenuItemsAsync(category.Id);
         }
 
         [RelayCommand]
-        private async Task SelectFoodItem(FoodMenuItem? item)
+        private async Task SelectFoodItemAsync(FoodMenuItem? item)
         {
-            if (item is null || !item.HasImage)
+            if (item is null)
                 return;
 
-            if (Application.Current?.MainPage is Page page)
+            if (item.IsPlaceholder)
             {
-                await page.DisplayAlert("เมนูอาหาร", $"คุณเลือก: {item.Name}", "ตกลง");
+                if (SelectedCategory is null)
+                    return;
+
+                await Shell.Current.GoToAsync($"{nameof(Views.MenuItemEditorPage)}?CategoryId={SelectedCategory.Id}");
+                return;
             }
+
+            await Shell.Current.DisplayAlert("เมนูอาหาร", $"{item.Name}\nราคา {item.Price:N2} บาท", "ตกลง");
         }
 
         [RelayCommand]
-        private async Task RemoveFoodItem(FoodMenuItem? item)
+        private async Task AddMenuAsync()
         {
-            if (item is null || !item.HasImage)
-                return;
-
-            bool confirmed = false;
-
-            if (Application.Current?.MainPage is Page page)
+            if (SelectedCategory is null)
             {
-                confirmed = await page.DisplayAlert("ยืนยัน", $"ลบเมนู {item.Name} ?", "ลบ", "ยกเลิก");
+                await Shell.Current.DisplayAlert("แจ้งเตือน", "กรุณาเลือกหมวดหมู่ก่อน", "ตกลง");
+                return;
             }
 
+            await Shell.Current.GoToAsync($"{nameof(Views.MenuItemEditorPage)}?CategoryId={SelectedCategory.Id}");
+        }
+
+        [RelayCommand]
+        private async Task EditMenuAsync(FoodMenuItem? item)
+        {
+            if (item is null || item.IsPlaceholder)
+                return;
+
+            await Shell.Current.GoToAsync($"{nameof(Views.MenuItemEditorPage)}?CategoryId={item.CategoryId}&MenuItemId={item.Id}");
+        }
+
+        [RelayCommand]
+        private async Task RemoveFoodItemAsync(FoodMenuItem? item)
+        {
+            if (item is null || item.IsPlaceholder)
+                return;
+
+            bool confirmed = await Shell.Current.DisplayAlert("ยืนยัน", $"ลบเมนู {item.Name} ?", "ลบ", "ยกเลิก");
             if (!confirmed)
                 return;
 
-            item.Name = string.Empty;
-            item.ImageSource = string.Empty;
-            item.IsRemovable = false;
+            var entity = await _databaseService.GetMenuItemByIdAsync(item.Id);
+            if (entity is null)
+                return;
+
+            await _databaseService.DeleteMenuItemAsync(entity);
+
+            if (SelectedCategory is not null)
+                await LoadMenuItemsAsync(SelectedCategory.Id);
         }
 
         [RelayCommand]
-        private async Task StartTrial()
+        private async Task StartTrialAsync()
         {
-            if (Application.Current?.MainPage is Page page)
-            {
-                await page.DisplayAlert("ทดลองใช้ฟรี", "เริ่มขั้นตอนทดลองใช้ฟรี", "ตกลง");
-            }
+            await Shell.Current.DisplayAlert("ทดลองใช้ฟรี", "ตัวอย่างปุ่มสำหรับต่อยอด workflow จริง", "ตกลง");
         }
 
         [RelayCommand]
@@ -162,6 +229,7 @@ namespace POSChatGPT.ViewModels
         {
             SelectedBottomIndex = index;
         }
+
 
     }
 }

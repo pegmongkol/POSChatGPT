@@ -9,6 +9,8 @@ namespace POSChatGPT.Models
 {
     public partial class FeatureCategory : ObservableObject
     {
+        [ObservableProperty]
+        private int id;
 
         [ObservableProperty]
         private string? title; // { get; set; }

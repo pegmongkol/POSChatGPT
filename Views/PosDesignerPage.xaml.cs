@@ -1,11 +1,21 @@
 namespace POSChatGPT.Views;
-
+using POSChatGPT.ViewModels;
 public partial class PosDesignerPage : ContentPage
 {
-	public PosDesignerPage()
+	private readonly PosDesignerViewModel _viewModel;
+    public PosDesignerPage(PosDesignerViewModel viewModel)
 	{
+
 		InitializeComponent();
-        BindingContext = new ViewModels.PosDesignerViewModel();
+        BindingContext = viewModel;
+        _viewModel = viewModel;
 
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.InitializeAsync();
+    }
+
 }

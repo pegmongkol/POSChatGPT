@@ -112,7 +112,7 @@
                                             BackgroundColor="White"
                                             StrokeShape="RoundRectangle 6">
 
-                                        <Grid RowDefinitions="72,28">
+                                        <Grid RowDefinitions="72,20,20">
                                             <Grid Grid.Row="0"
                                                 BackgroundColor="#FAFAFA">
 
@@ -150,9 +150,33 @@
                                                             CommandParameter="{Binding .}" />
                                                     </Border.GestureRecognizers>
                                                 </Border>
-                                                
+                                                <Border IsVisible="{Binding HasImage}"
+                                                    WidthRequest="18"
+                                                    HeightRequest="18"
+                                                    HorizontalOptions="End"
+                                                    VerticalOptions="Start"
+                                                    Margin="4"
+                                                    BackgroundColor="#4A90E2"
+                                                    StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 9">
+                                                     <Label Text="✎"
+                                                        TextColor="White"
+                                                        FontSize="10"
+                                                        FontAttributes="Bold"
+                                                        HorizontalOptions="Center"
+                                                        VerticalOptions="Center"
+                                                        HorizontalTextAlignment="Center"
+                                                        VerticalTextAlignment="Center" />
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditMenuCommand}"
+                                                        CommandParameter="{Binding .}" />
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+
+
                                             </Grid>
-                                            <Grid Grid.Row="1" Padding="4,2">
+                                            <Grid Grid.Row="1" Padding="4,2,4,0">
                                                 <Label Text="{Binding Name}"
                                                    HorizontalTextAlignment="Center"
                                                    VerticalTextAlignment="Center"
@@ -160,6 +184,15 @@
                                                    FontSize="12"
                                                    TextColor="{StaticResource  BodyTextColor}" />
                                             </Grid>
+                                            <Grid Grid.Row="2" Padding="4,0,4,2">
+                                                <Label Text="{Binding PriceText}"
+                                                   HorizontalTextAlignment="Center"
+                                                   VerticalTextAlignment="Center"
+                                                   FontSize="11"
+                                                   TextColor="{StaticResource MutedTextColor}"
+                                                   IsVisible="{Binding IsPlaceholder, Converter={StaticResource InverseBoolConverter}}" />
+                                            </Grid>
+
                                         </Grid>
 
                                     </Border>
@@ -183,7 +216,7 @@
             <Border Grid.Column="2"
                     Style="{StaticResource  PanelBorderStyle}"
                     BackgroundColor="{StaticResource  SoftPanelBackgroundColor}">
-                <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12">
 
                     <CollectionView Grid.Row="0"
                                     ItemsSource="{Binding QuickActions}"
@@ -226,8 +259,16 @@
                            Text="*ข้อมูลตัวอย่างจากรูปต้นฉบับ"
                            FontSize="12"
                            TextColor="{StaticResource  MutedTextColor}" />
-
                     <Button Grid.Row="2"
+                        Text="เพิ่มเมนู"
+                        Command="{Binding AddMenuCommand}"
+                        HeightRequest="48"
+                        FontAttributes="Bold"
+                        BackgroundColor="{StaticResource SelectedAccentColor}"
+                        TextColor="White"
+                        CornerRadius="8" />
+
+                    <Button Grid.Row="3"
                             Text="ทดลองใช้ฟรี"
                             Command="{Binding StartTrialCommand}"
                             VerticalOptions="End"
@@ -238,7 +279,7 @@
                             BorderColor="#B7D886"
                             BorderWidth="2"
                             CornerRadius="8" />
-                    <Grid Grid.Row="3"
+                    <Grid Grid.Row="4"
                           ColumnDefinitions="*,*,*,*,*"
                           HeightRequest="56">
 
@@ -414,7 +455,7 @@
                                             BackgroundColor="White"
                                             StrokeShape="RoundRectangle 8">
 
-                                        <Grid RowDefinitions="86,34">
+                                        <Grid RowDefinitions="72,20,20">
                                             <Grid Grid.Row="0" BackgroundColor="#FAFAFA">
                                                 <Image Source="{Binding ImageSource}"
                                                        Aspect="AspectFill"
@@ -428,7 +469,7 @@
                                                        VerticalOptions="Center" />
                                             </Grid>
 
-                                            <Grid Grid.Row="1" Padding="6,2">
+                                            <Grid Grid.Row="1" Padding="4,2,4,0">
                                                 <Label Text="{Binding Name}"
                                                        HorizontalTextAlignment="Center"
                                                        VerticalTextAlignment="Center"
@@ -436,6 +477,15 @@
                                                        LineBreakMode="TailTruncation"
                                                        TextColor="{StaticResource  BodyTextColor}" />
                                             </Grid>
+                                            <Grid Grid.Row="2" Padding="4,0,4,2">
+                                                <Label Text="{Binding PriceText}"
+                                                   HorizontalTextAlignment="Center"
+                                                   VerticalTextAlignment="Center"
+                                                   FontSize="11"
+                                                   TextColor="{StaticResource MutedTextColor}"
+                                                   IsVisible="{Binding IsPlaceholder, Converter={StaticResource InverseBoolConverter}}" />
+                                            </Grid>
+
                                         </Grid>
 
                                     </Border>
